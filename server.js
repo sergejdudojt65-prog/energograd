@@ -2,17 +2,21 @@ const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
 
-const root = path.resolve(__dirname);
+const root = path.resolve(__dirname, "dist");
 const types = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
   ".js": "application/javascript; charset=utf-8",
+  ".mjs": "application/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
   ".png": "image/png",
   ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg",
+  ".webp": "image/webp",
   ".svg": "image/svg+xml",
-  ".ico": "image/x-icon"
+  ".ico": "image/x-icon",
+  ".woff": "font/woff",
+  ".woff2": "font/woff2"
 };
 
 const server = http.createServer((req, res) => {
@@ -40,7 +44,7 @@ const server = http.createServer((req, res) => {
 
     res.writeHead(200, {
       "Content-Type": types[path.extname(file).toLowerCase()] || "application/octet-stream",
-      "Cache-Control": "no-cache"
+      "Cache-Control": path.extname(file) === ".html" ? "no-cache" : "public, max-age=31536000, immutable"
     });
     fs.createReadStream(file).pipe(res);
   });
