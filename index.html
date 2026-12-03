@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071827">
+<title>ЭНЕРГОГРАД — Построй город будущего</title>
+<style>
+:root{--bg:#071724;--panel:#102637;--panel2:#153447;--line:#285064;--text:#eaf7f7;--muted:#9bb8c2;--cyan:#62e5dc;--green:#a4e875;--gold:#ffd27b;--red:#ff8c8c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#174b55,#071724 58%);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif}
+button{font:inherit;cursor:pointer}.app{max-width:1450px;margin:auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.brand{display:flex;align-items:center;gap:11px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#65e7db,#a6ed7d);display:grid;place-items:center;color:#08212a;font-size:25px;font-weight:900}.brand b{letter-spacing:.13em;font-size:14px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.12em;margin-top:4px}
+.headerBtns{display:flex;gap:8px}.ghost{background:#102a3b;border:1px solid var(--line);color:var(--muted);padding:9px 12px;border-radius:10px;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}.stat{background:linear-gradient(145deg,#122f41,#0d2433);border:1px solid var(--line);border-radius:13px;padding:11px 13px}.stat span{font-size:10px;color:var(--muted);display:block}.stat b{font-size:21px;display:block;margin-top:4px}.stat em{font-size:10px;color:var(--muted);font-style:normal}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px}.worldPanel,.side{background:linear-gradient(145deg,#102a3b,#0a1f2e);border:1px solid var(--line);border-radius:17px;overflow:hidden}.worldHead{display:flex;justify-content:space-between;align-items:center;padding:13px 15px;border-bottom:1px solid var(--line);gap:8px}.worldHead b{font-size:13px;letter-spacing:.08em}.worldHead span{font-size:11px;color:var(--muted)}
+.world{padding:16px;background:linear-gradient(180deg,#173e4b,#102f3d);min-height:570px;position:relative;overflow:auto}
+.grid{display:grid;grid-template-columns:repeat(9,minmax(58px,1fr));gap:5px;max-width:900px;margin:0 auto;perspective:900px}
+.tile{aspect-ratio:1/1;border:1px solid #6fbd9a44;border-radius:9px;background:linear-gradient(145deg,#347c68,#286451);position:relative;display:grid;place-items:center;min-width:0;padding:0;transition:.15s;box-shadow:inset 0 -5px 0 #123f3544}
+.tile:before{content:"";position:absolute;inset:0;border-radius:8px;background:linear-gradient(135deg,#ffffff0b,transparent 55%);pointer-events:none}
+.tile:hover{outline:2px solid var(--cyan);transform:translateY(-2px);z-index:2}.tile.selected{outline:3px solid var(--gold);z-index:2}.tile .emoji{font-size:clamp(22px,3vw,34px);filter:drop-shadow(0 3px 2px #09231f99);z-index:1}.tile .tiny{position:absolute;bottom:3px;right:4px;font-size:8px;color:#efffea;background:#0b3027aa;border-radius:4px;padding:2px 3px}
+.tile.water{background:linear-gradient(145deg,#247d9b,#15516e);border-color:#5ac8e055}.tile.road{background:linear-gradient(145deg,#687b80,#455b65);border-color:#b4c6c344}.tile.park{background:linear-gradient(145deg,#4a9b5b,#267347)}.tile.empty{cursor:pointer}
+.legend{display:flex;gap:12px;flex-wrap:wrap;padding:10px 15px;border-top:1px solid var(--line);font-size:10px;color:var(--muted)}.legend span{display:flex;align-items:center;gap:5px}
+.side{padding:14px}.side h3{margin:2px 0 11px;font-size:13px;letter-spacing:.08em}.tools{display:grid;grid-template-columns:1fr 1fr;gap:7px}.tool{border:1px solid var(--line);background:#143246;color:var(--text);border-radius:11px;padding:10px 8px;text-align:left;min-height:76px;transition:.15s}.tool:hover{border-color:var(--cyan);background:#1a4050}.tool.active{border-color:var(--gold);background:#3b3a2a;box-shadow:0 0 0 1px var(--gold)}.tool .ico{font-size:23px;display:block;margin-bottom:5px}.tool b{font-size:11px;display:block}.tool small{font-size:10px;color:var(--muted);display:block;margin-top:3px}
+.info{margin-top:12px;border:1px solid var(--line);background:#0d2636;border-radius:12px;padding:12px}.info strong{font-size:12px}.info p{font-size:11px;color:var(--muted);line-height:1.5;margin:6px 0}.buildBtn{width:100%;border:0;border-radius:10px;padding:11px;background:linear-gradient(100deg,#61e3d8,#a5e777);color:#08232a;font-weight:800;margin-top:7px}.buildBtn:disabled{opacity:.35;cursor:not-allowed}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}.action{border:1px solid var(--line);background:#122f40;color:var(--muted);border-radius:9px;padding:9px;font-size:11px}
+.log{margin-top:12px}.log h3{margin-bottom:7px}.logList{height:110px;overflow:auto;color:var(--muted);font-size:10px;line-height:1.55}.logList div{padding:4px 0;border-bottom:1px solid #ffffff0b}
+.mission{margin-top:12px;padding:12px;border-radius:12px;background:linear-gradient(120deg,#183d47,#172f3e);border:1px solid #4d9b8c55}.mission b{font-size:12px;color:var(--green)}.mission p{font-size:11px;color:#c0d5d9;line-height:1.5;margin:6px 0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#e8fff6;color:#082a2b;border-radius:12px;padding:12px 18px;font-size:13px;font-weight:700;box-shadow:0 12px 35px #0007;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+.overlay{position:fixed;inset:0;background:#03101bdc;display:grid;place-items:center;padding:18px;z-index:30}.modal{max-width:570px;width:100%;background:linear-gradient(145deg,#14394a,#0b2030);border:1px solid #4f9e9b88;border-radius:20px;padding:25px;box-shadow:0 25px 90px #0009}.modal h1{font-size:clamp(30px,6vw,48px);line-height:1;margin:10px 0}.modal p{color:#bdd2d8;line-height:1.6;font-size:13px}.modal .primary{border:0;background:linear-gradient(100deg,#61e3d8,#a5e777);padding:13px 19px;border-radius:11px;font-weight:900;color:#08232a}.hidden{display:none!important}
+@media(max-width:850px){.main{grid-template-columns:1fr}.side{order:2}.world{min-height:0;padding:9px}.grid{gap:3px}.tile{border-radius:6px}.stats{grid-template-columns:repeat(3,1fr)}.stat:nth-child(4),.stat:nth-child(5){display:block}.tools{grid-template-columns:repeat(3,1fr)}.tool{min-height:70px}.brand small{max-width:190px;line-height:1.3}}
+@media(max-width:480px){.app{padding:9px}.headerBtns{flex-direction:column}.stats{gap:5px}.stat{padding:8px}.stat b{font-size:17px}.stat span{font-size:9px}.grid{grid-template-columns:repeat(9,minmax(0,1fr));gap:2px}.tile .emoji{font-size:clamp(15px,5vw,25px)}.tile .tiny{font-size:7px}.worldHead{padding:10px}.tools{grid-template-columns:repeat(2,1fr)}}
+</style></head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">⚡</div><div><b>ЭНЕРГОГРАД</b><small>ПОСТРОЙ ГОРОД БУДУЩЕГО · CITY BUILDER</small></div></div>
+ <div class="headerBtns"><button class="ghost" onclick="nextDay()">⏩ Следующий день</button><button class="ghost" onclick="saveGame()">Сохранить</button><button class="ghost" onclick="resetGame()">Новая игра</button></div>
+</header>
+<div class="stats">
+ <div class="stat"><span>💰 Бюджет</span><b id="money">1200</b><em>энергокредитов</em></div>
+ <div class="stat"><span>⚡ Производство</span><b id="production">0</b><em>кВт·ч / день</em></div>
+ <div class="stat"><span>🏘️ Потребление</span><b id="consumption">0</b><em>кВт·ч / день</em></div>
+ <div class="stat"><span>🌿 Экология</span><b id="eco">75</b><em>из 100</em></div>
+ <div class="stat"><span>📅 День</span><b id="day">1</b><em id="status">Город основан</em></div>
+</div>
+<div class="main">
+ <section class="worldPanel">
+  <div class="worldHead"><b>🗺️ ТЕРРИТОРИЯ ГОРОДА</b><span id="builtCount">Построек: 0</span></div>
+  <div class="world"><div class="grid" id="grid"></div></div>
+  <div class="legend"><span>🟩 Свободная земля</span><span>🟦 Водоём</span><span>⬛ Дорога</span><span>🌳 Озеленение</span><span>🏠 Здания</span></div>
+ </section>
+ <aside class="side">
+  <h3>СТРОИТЕЛЬСТВО</h3>
+  <div class="tools" id="tools"></div>
+  <div class="info" id="selectionInfo"><strong>Выбери объект</strong><p>Нажми на здание в панели, затем выбери свободную клетку на карте.</p><button class="buildBtn" disabled>Выбери постройку</button></div>
+  <div class="actions"><button class="action" onclick="demolishMode()">🧹 Снос здания</button><button class="action" onclick="showHelp()">📖 Как играть</button></div>
+  <div class="mission"><b>🎯 ЗАДАНИЕ МЭРА</b><p id="goal">Построй источник энергии и обеспечь жителей электричеством.</p><div class="meter" style="margin-top:8px"><i id="goalBar"></i></div><p id="goalProgress">0 / 3 выполнено</p></div>
+  <div class="log"><h3>📡 ГОРОДСКОЙ ЖУРНАЛ</h3><div class="logList" id="log"></div></div>
+ </aside>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="overlay" id="welcome"><div class="modal">
+ <div style="color:var(--cyan);font-size:11px;letter-spacing:.2em;font-weight:800">МЭРСКИЙ ЦЕНТР · 2045</div>
+ <h1>ПОСТРОЙ<br><span style="color:var(--cyan)">ГОРОД БУДУЩЕГО</span></h1>
+ <p>Ты стал мэром нового города. У тебя есть стартовый бюджет, свободная территория и одна большая задача: построить место, где людям комфортно жить, а энергия используется разумно.</p>
+ <p><b>Строй дома, электростанции, солнечные панели, ветряки, парки и дороги.</b> Следи за балансом энергии, бюджетом и экологией. Каждый игровой день город потребляет ресурсы и приносит доход.</p>
+ <button class="primary" onclick="closeWelcome()">Начать строительство →</button>
+</div></div>
+<div class="overlay hidden" id="help"><div class="modal">
+ <div style="color:var(--cyan);font-size:11px;letter-spacing:.2em">КРАТКОЕ РУКОВОДСТВО</div><h2>Как играть</h2>
+ <p>1. Выбери объект в панели строительства.<br>2. Нажми на свободную клетку карты, чтобы разместить его.<br>3. Дома дают население и доход, но потребляют энергию.<br>4. Солнечные панели и ветряки производят чистую энергию.<br>5. Парки улучшают экологию. Дороги помогают развивать город.<br>6. Нажимай «Следующий день», чтобы начислить доход и проверить баланс.</p>
+ <p>Цель первой версии: построить не менее 3 жилых домов, 2 источников чистой энергии и 2 зелёных зон, сохранив положительный энергобаланс.</p>
+ <button class="primary" onclick="$('help').classList.add('hidden')">Понятно!</button>
+</div></div>
+<script>
+const $=id=>document.getElementById(id);
+const W=9,H=7;
+const types={
+ house:{name:"Жилой дом",emoji:"🏠",cost:180,prod:0,use:35,eco:-1,desc:"Заселяет жителей и приносит ежедневный доход. Требует электричество."},
+ solar:{name:"Солнечная станция",emoji:"☀️",cost:240,prod:65,use:0,eco:3,desc:"Производит чистую энергию днём. Не загрязняет окружающую среду."},
+ wind:{name:"Ветрогенератор",emoji:"🌬️",cost:300,prod:85,use:0,eco:4,desc:"Вырабатывает возобновляемую энергию. Занимает отдельную территорию."},
+ park:{name:"Городской парк",emoji:"🌳",cost:110,prod:0,use:0,eco:9,desc:"Улучшает экологию и делает город комфортнее."},
+ road:{name:"Дорога",emoji:"🛣️",cost:45,prod:0,use:2,eco:-0.2,desc:"Соединяет районы города. Небольшое потребление энергии на освещение."},
+ school:{name:"Школа",emoji:"🏫",cost:260,prod:0,use:24,eco:1,desc:"Развивает образование. Требует электричество."},
+ factory:{name:"Экофабрика",emoji:"🏭",cost:390,prod:0,use:42,eco:-2,desc:"Создаёт рабочие места и увеличивает ежедневный доход."},
+ battery:{name:"Накопитель",emoji:"🔋",cost:210,prod:0,use:0,eco:1,desc:"Стабилизирует энергосистему. В этой версии служит резервным объектом."}
+};
+let map=[],money=1200,day=1,eco=75,selected=null,demolish=false,logItems=[],saved=false;
+function initMap(){map=Array.from({length:W*H},(_,i)=>({type:i%9===4&&Math.floor(i/9)===3?'water':null}));}
+function makeTools(){
+ $('tools').innerHTML=Object.entries(types).map(([k,t])=>`<button class="tool" id="tool-${k}" onclick="selectTool('${k}')"><span class="ico">${t.emoji}</span><b>${t.name}</b><small>${t.cost} кр.</small></button>`).join('');
+}
+function render(){
+ $('grid').innerHTML=map.map((cell,i)=>{
+ let cls=cell.type==='water'?'water':cell.type==='road'?'road':cell.type==='park'?'park':'';
+ let content=cell.type?(cell.type==='water'?'🌊':types[cell.type]?.emoji||''):'';
+ return `<button class="tile ${cls} ${cell.type?'':'empty'} ${cell.type?'':'land'}" data-i="${i}" onclick="tileClick(${i})" title="${cell.type==='water'?'Водоём':cell.type?types[cell.type].name:'Свободная территория'}"><span class="emoji">${content}</span>${cell.type&&cell.type!=='water'?`<span class="tiny">${types[cell.type].cost}</span>`:''}</button>`;
+ }).join('');
+ const buildings=map.filter(c=>c.type&&c.type!=='water');
+ const production=buildings.reduce((a,c)=>a+(types[c.type]?.prod||0),0);
+ const consumption=buildings.reduce((a,c)=>a+(types[c.type]?.use||0),0);
+ $('money').textContent=money;$('production').textContent=production;$('consumption').textContent=consumption;$('eco').textContent=Math.round(eco);$('day').textContent=day;
+ $('status').textContent=production>=consumption?'Энергия в плюсе': 'Нужна энергия';
+ $('builtCount').textContent='Построек: '+buildings.length;
+ const houses=map.filter(c=>c.type==='house').length,clean=map.filter(c=>c.type==='solar'||c.type==='wind').length,parks=map.filter(c=>c.type==='park').length;
+ const done=(houses>=3?1:0)+(clean>=2?1:0)+(parks>=2?1:0);
+ $('goalBar').style.width=(done/3*100)+'%';$('goalProgress').textContent=done+' / 3 выполнено';
+ $('goal').textContent=done===3?'Отличная работа! Ты создал основу экологичного города. Продолжай развивать его!':`Построй: 3 жилых дома (${houses}/3), 2 чистых источника энергии (${clean}/2), 2 парка (${parks}/2).`;
+}
+function selectTool(k){selected=k;demolish=false;document.querySelectorAll('.tool').forEach(b=>b.classList.remove('active'));$('tool-'+k).classList.add('active');const t=types[k];$('selectionInfo').innerHTML=`<strong>${t.emoji} ${t.name}</strong><p>${t.desc}</p><p>Цена: <b style="color:var(--gold)">${t.cost} энергокредитов</b><br>Производство: ${t.prod} кВт·ч/день<br>Потребление: ${t.use} кВт·ч/день</p><button class="buildBtn" onclick="toast('Выбрана постройка. Теперь нажми на свободную клетку карты.')">Разместить на карте</button>`;toast('Выбрано: '+t.name+'. Нажми на свободную клетку.');}
+function tileClick(i){
+ const cell=map[i];
+ if(demolish){if(!cell.type||cell.type==='water'){toast('Здесь нечего сносить.');return}const refund=Math.floor(types[cell.type].cost*.35);money+=refund;eco=clamp(eco+1);addLog('Снесено: '+types[cell.type].name+'. Возврат '+refund+' кредитов.');map[i].type=null;demolish=false;render();return}
+ if(!selected){toast('Сначала выбери постройку справа.');return}
+ if(cell.type){toast(cell.type==='water'?'На воде строить нельзя.':'Клетка уже занята.');return}
+ const t=types[selected];if(money<t.cost){toast('Недостаточно средств!');return}
+ money-=t.cost;map[i].type=selected;eco=clamp(eco+t.eco);addLog('Построено: '+t.name+'. Расход: '+t.cost+' кредитов.');render();
+}
+function demolishMode(){selected=null;demolish=true;document.querySelectorAll('.tool').forEach(b=>b.classList.remove('active'));$('selectionInfo').innerHTML='<strong>🧹 Режим сноса</strong><p>Нажми на здание, которое хочешь убрать. Вернётся 35% его стоимости.</p>';toast('Режим сноса: выбери постройку на карте.')}
+function nextDay(){
+ day++;const houses=map.filter(c=>c.type==='house').length,factories=map.filter(c=>c.type==='factory').length;
+ const production=map.reduce((a,c)=>a+(types[c.type]?.prod||0),0),consumption=map.reduce((a,c)=>a+(types[c.type]?.use||0),0);
+ const income=houses*32+factories*95+40;money+=income;
+ if(production>=consumption){eco=clamp(eco+1);addLog(`День ${day}: энергобаланс положительный. Доход +${income}. Экология улучшилась.`)}
+ else{eco=clamp(eco-5);money=Math.max(0,money-25);addLog(`День ${day}: дефицит энергии! Экология −5, аварийные расходы 25 кредитов.`)}
+ render();toast(production>=consumption?'Новый день! Город работает стабильно.':'Внимание: городу не хватает энергии!');
+}
+function addLog(s){logItems.unshift(s);logItems=logItems.slice(0,14);$('log').innerHTML=logItems.map(x=>'<div>› '+x+'</div>').join('')}
+function toast(s){const el=$('toast');el.textContent=s;el.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove('show'),2300)}
+function clamp(n){return Math.max(0,Math.min(100,n))}
+function closeWelcome(){$('welcome').classList.add('hidden')}
+function showHelp(){$('help').classList.remove('hidden')}
+function saveGame(){const data={map,money,day,eco,logItems};try{localStorage.setItem('energograd_builder_save',JSON.stringify(data));toast('Игра сохранена на этом устройстве.')}catch(e){toast('Не удалось сохранить игру в этом браузере.')}}
+function loadGame(){try{const d=JSON.parse(localStorage.getItem('energograd_builder_save'));if(d){map=d.map;money=d.money;day=d.day;eco=d.eco;logItems=d.logItems||[];return true}}catch(e){}return false}
+function resetGame(){if(!confirm('Начать новую игру? Текущий город будет потерян, если он не сохранён.'))return;localStorage.removeItem('energograd_builder_save');money=1200;day=1;eco=75;selected=null;demolish=false;logItems=[];initMap();render();$('log').innerHTML='';addLog('Город основан. Мэр, приступай к строительству!');toast('Новый город готов!')}
+initMap();makeTools();if(loadGame())addLog('Сохранённый город загружен.');else addLog('Город основан. Мэр, приступай к строительству!');render();
+</script>
+</body></html>
