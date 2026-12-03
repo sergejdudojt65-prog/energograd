@@ -184,7 +184,68 @@ body>*{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){
   body::before,body::after,.hero-grid,.hero-orb{animation:none!important}
 }
-\n</style></head>
+\n
+/* Типографика: технологичный, выразительный визуальный язык */
+:root{
+ --font-display:"Space Grotesk","Arial",sans-serif;
+ --font-body:"Inter","Segoe UI",Arial,sans-serif;
+ --font-data:"Orbitron","Space Grotesk",sans-serif;
+}
+html,body,button,input,textarea,select{font-family:var(--font-body)}
+body{font-feature-settings:"ss01" on,"cv11" on;letter-spacing:-.012em}
+h1,h2,h3,.brand b,.site-brand,.section-kicker,.section-kicker,
+.worldHead b,.side h3,.mission b,.energy-live,.energy-top>small,
+.eyebrow,.site-links,.step strong{
+ font-family:var(--font-display);
+}
+.site-hero h1{
+ font-family:var(--font-display);
+ font-weight:700;
+ letter-spacing:-.075em;
+ line-height:.88;
+ text-wrap:balance;
+}
+.site-hero h1 span{
+ letter-spacing:-.065em;
+ background:linear-gradient(100deg,#a4fff0 0%,#62e5dc 42%,#a4e875 100%);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+ -webkit-text-fill-color:transparent;
+ filter:drop-shadow(0 0 24px #62e5dc33);
+}
+.site-section h2,.game-heading h2,.purpose-inner h2{
+ font-family:var(--font-display);font-weight:650;letter-spacing:-.055em;
+ text-wrap:balance;
+}
+.hero-lead,.section-intro,.feature-card p,.purpose-point,.step p,
+.energy-info p,.mission p,.modal p{font-family:var(--font-body);letter-spacing:-.015em}
+.eyebrow,.section-kicker{font-weight:700;letter-spacing:.22em}
+.site-brand{font-weight:700;letter-spacing:.17em}
+.site-links a{font-weight:600;letter-spacing:.015em}
+.hero-btn,.energy-toggle,.buildBtn,.modal .primary{font-family:var(--font-display);font-weight:700;letter-spacing:.015em}
+.stat b,.energy-metric b,.step strong{
+ font-family:var(--font-data);font-weight:600;letter-spacing:-.045em;
+ font-variant-numeric:tabular-nums;
+}
+.stat b{font-size:clamp(18px,2vw,24px)}
+.energy-metric b{text-shadow:0 0 18px #62e5dc66}
+.feature-card h3,.energy-node b,.tool b,.info strong,.side h3{
+ font-family:var(--font-display);font-weight:650;letter-spacing:-.025em;
+}
+.worldHead b,.side h3,.mission b,.energy-live{letter-spacing:.12em}
+.brand b{font-family:var(--font-display);font-size:15px;letter-spacing:.16em}
+.brand small{font-family:var(--font-body);font-weight:600;letter-spacing:.13em}
+.modal h1,.modal h2{font-family:var(--font-display);letter-spacing:-.055em}
+@media(max-width:600px){
+ .site-hero h1{font-size:clamp(45px,12vw,62px);letter-spacing:-.07em}
+ .site-section h2,.game-heading h2{letter-spacing:-.045em}
+ .stat b{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){
+ .site-hero h1 span{filter:none}
+}
+
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
 <body>
 
 <nav class="site-nav">
