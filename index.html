@@ -109,6 +109,81 @@ body{overflow-x:hidden}
 .energy-foot{padding:0 23px 21px;display:flex;justify-content:space-between;align-items:center;gap:12px;color:#8baeb9;font-size:10px}
 .energy-toggle{border:1px solid #62e5dc88;border-radius:10px;padding:10px 14px;background:#123d4c;color:#a8fff0;font-weight:800;font-size:11px;cursor:pointer}.energy-toggle:hover{background:#1b5660}
 @media(max-width:700px){.energy-lab{padding:55px 15px}.energy-map{grid-template-columns:repeat(2,1fr);min-height:430px;gap:10px;padding:16px 8px}.energy-lines{opacity:.45}.energy-node{min-height:130px}.energy-bottom{grid-template-columns:1fr;padding:14px}.energy-top{padding:15px}.energy-foot{padding:0 14px 15px;align-items:flex-start;flex-direction:column}}
+
+
+/* Живой неоновый фон: северное сияние, звёздная пыль и энергетическая сетка */
+body{
+  position:relative;
+  isolation:isolate;
+  background:#061321;
+}
+body::before,body::after{
+  content:"";
+  position:fixed;
+  inset:-22%;
+  pointer-events:none;
+  z-index:-1;
+}
+body::before{
+  background:
+    radial-gradient(ellipse at 12% 18%,#00f0d52b 0,transparent 28%),
+    radial-gradient(ellipse at 82% 24%,#287bff30 0,transparent 30%),
+    radial-gradient(ellipse at 55% 78%,#00ffc326 0,transparent 32%),
+    radial-gradient(ellipse at 92% 88%,#8c4dff20 0,transparent 26%),
+    radial-gradient(ellipse at 35% 48%,#0a6e9a22 0,transparent 38%);
+  filter:blur(22px) saturate(1.35);
+  animation:auroraDrift 18s ease-in-out infinite alternate;
+}
+body::after{
+  opacity:.34;
+  background-image:
+    radial-gradient(2px 2px at 8% 18%,#a7fff5 50%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 22% 72%,#74dfff 50%,transparent 100%),
+    radial-gradient(2px 2px at 38% 34%,#b5ffe9 50%,transparent 100%),
+    radial-gradient(1px 1px at 57% 82%,#7ceaff 50%,transparent 100%),
+    radial-gradient(2px 2px at 73% 16%,#9effef 50%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 88% 57%,#8dbdff 50%,transparent 100%),
+    linear-gradient(#5be9e90b 1px,transparent 1px),
+    linear-gradient(90deg,#5be9e90b 1px,transparent 1px);
+  background-size:190px 190px,230px 230px,270px 270px,210px 210px,250px 250px,180px 180px,64px 64px,64px 64px;
+  animation:starDrift 55s linear infinite;
+  mask-image:linear-gradient(180deg,#000 0%,#000 72%,transparent 100%);
+}
+body>*{position:relative;z-index:1}
+@keyframes auroraDrift{
+  0%{transform:translate3d(-2%,0,0) scale(1) rotate(0deg)}
+  50%{transform:translate3d(2%,2%,0) scale(1.08) rotate(2deg)}
+  100%{transform:translate3d(-1%,4%,0) scale(1.04) rotate(-2deg)}
+}
+@keyframes starDrift{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(-90px,70px,0)}
+}
+/* Неоновые акценты на ключевых поверхностях */
+.site-nav{box-shadow:0 8px 35px #00e9d50c,inset 0 -1px #65f5df12}
+.site-hero{
+  background:
+    radial-gradient(ellipse at 50% 70%,#1b697044 0,transparent 52%),
+    linear-gradient(180deg,#071724b8,#07172450 55%,#071724d9);
+}
+.hero-grid{animation:gridBreath 8s ease-in-out infinite alternate}
+@keyframes gridBreath{from{opacity:.13;filter:drop-shadow(0 0 0 #62e5dc)}to{opacity:.32;filter:drop-shadow(0 0 8px #62e5dc55)}}
+.hero-orb{
+  background:radial-gradient(circle,#61fff04a 0,#2a9dff20 42%,transparent 70%);
+  filter:blur(48px);
+  box-shadow:0 0 100px #36f4e51a;
+}
+.feature-card,.worldPanel,.side,.stat,.energy-shell{
+  box-shadow:0 14px 45px #0003,0 0 24px #31e8d20a;
+}
+.feature-card:hover,.worldPanel:hover,.side:hover{
+  box-shadow:0 18px 55px #0005,0 0 28px #47f4e51b;
+}
+.energy-shell{box-shadow:0 25px 80px #0005,0 0 38px #39e8d51a}
+.city3d-root{box-shadow:0 25px 80px #0005,0 0 35px #62e5dc20,inset 0 0 55px #62e5dc12}
+@media(prefers-reduced-motion:reduce){
+  body::before,body::after,.hero-grid,.hero-orb{animation:none!important}
+}
 \n</style></head>
 <body>
 
