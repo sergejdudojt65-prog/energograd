@@ -83,12 +83,38 @@ body{overflow-x:hidden}
 .city3d-root:has(canvas) .city-art{display:none}
 @media(max-width:600px){.city3d-root{height:270px;margin-top:24px;border-radius:16px}}
 
-</style></head>
+
+/* Интерактивная энергосистема */
+.energy-lab{max-width:1180px;margin:0 auto;padding:72px 22px 86px}
+.energy-shell{margin-top:28px;border:1px solid #34717d;border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#16495a 0,#0a2638 58%,#071b2a 100%);box-shadow:0 25px 80px #0005}
+.energy-top{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:20px 24px;border-bottom:1px solid #39708066}
+.energy-live{display:flex;align-items:center;gap:8px;color:#8ef4e8;font-size:10px;letter-spacing:.16em}.energy-live i{width:8px;height:8px;border-radius:50%;background:#74f6c6;box-shadow:0 0 15px #74f6c6;animation:livePulse 1.5s infinite}
+@keyframes livePulse{50%{opacity:.35;box-shadow:0 0 3px #74f6c6}}
+.energy-top small{color:#8eafb9;font-size:11px}
+.energy-map{position:relative;min-height:330px;padding:26px 18px 18px;display:grid;grid-template-columns:repeat(4,1fr);align-items:center;gap:12px;background-image:linear-gradient(#6de8dc0a 1px,transparent 1px),linear-gradient(90deg,#6de8dc0a 1px,transparent 1px);background-size:35px 35px}
+.energy-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.9}
+.energy-lines path{fill:none;stroke:#65f5df;stroke-width:2.4;stroke-dasharray:8 10;filter:drop-shadow(0 0 5px #5effe0);animation:energyFlow 2s linear infinite}
+.energy-lines path:nth-child(2){stroke:#65baff;animation-duration:2.8s}
+@keyframes energyFlow{to{stroke-dashoffset:-72}}
+.energy-node{position:relative;z-index:1;justify-self:center;width:min(190px,100%);min-height:142px;border:1px solid #5bdcc477;border-radius:18px;background:linear-gradient(150deg,#17475aee,#0a2638f2);color:#eaffff;padding:17px 10px;text-align:center;cursor:pointer;transition:.25s;box-shadow:0 12px 30px #0003}
+.energy-node:hover,.energy-node.active{transform:translateY(-7px);border-color:#a1ffe9;box-shadow:0 0 0 2px #65f5df33,0 15px 40px #39e8d522}
+.energy-node .big{display:block;font-size:37px;margin-bottom:8px;filter:drop-shadow(0 0 12px #63e9dc66)}
+.energy-node b{display:block;font-size:12px}.energy-node small{display:block;color:#a8cbd2;font-size:10px;margin-top:5px}
+.energy-bottom{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;padding:20px 23px 23px;border-top:1px solid #39708066;background:#081e2dcc}
+.energy-info{border:1px solid #36718177;border-radius:15px;padding:16px;background:#103347aa;min-height:115px}
+.energy-info strong{color:#8ef4e8;font-size:13px}.energy-info p{color:#b4cbd2;font-size:12px;line-height:1.6;margin:8px 0 0}
+.energy-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.energy-metric{padding:14px 10px;border:1px solid #36718177;border-radius:14px;background:#103347aa;text-align:center}
+.energy-metric small{display:block;color:#9ebbc4;font-size:9px;line-height:1.4}.energy-metric b{display:block;color:#8ef4e8;font-size:clamp(18px,2.4vw,27px);margin-top:7px;text-shadow:0 0 15px #62e5dc55}
+.energy-foot{padding:0 23px 21px;display:flex;justify-content:space-between;align-items:center;gap:12px;color:#8baeb9;font-size:10px}
+.energy-toggle{border:1px solid #62e5dc88;border-radius:10px;padding:10px 14px;background:#123d4c;color:#a8fff0;font-weight:800;font-size:11px;cursor:pointer}.energy-toggle:hover{background:#1b5660}
+@media(max-width:700px){.energy-lab{padding:55px 15px}.energy-map{grid-template-columns:repeat(2,1fr);min-height:430px;gap:10px;padding:16px 8px}.energy-lines{opacity:.45}.energy-node{min-height:130px}.energy-bottom{grid-template-columns:1fr;padding:14px}.energy-top{padding:15px}.energy-foot{padding:0 14px 15px;align-items:flex-start;flex-direction:column}}
+\n</style></head>
 <body>
 
 <nav class="site-nav">
  <div class="site-brand">⚡ ЭНЕРГО<span>ГРАД</span></div>
- <div class="site-links"><a href="#about">О проекте</a><a href="#possibilities">Возможности</a><a href="#purpose">Цель</a><a href="#game">Играть ↗</a></div>
+ <div class="site-links"><a href="#about">О проекте</a><a href="#possibilities">Возможности</a><a href="#purpose">Цель</a><a href="#energy">Энергосистема</a><a href="#game">Играть ↗</a></div>
 </nav>
 <section class="site-hero">
  <div class="hero-grid"></div><div class="hero-orb"></div>
@@ -125,7 +151,40 @@ body{overflow-x:hidden}
  <div class="section-kicker">04 / КАК ЭТО РАБОТАЕТ</div><h2>Твой путь к городу будущего</h2>
  <div class="steps"><div class="step"><strong>01</strong><h3>Выбери постройку</h3><p>Реши, что сейчас нужнее твоему городу.</p></div><div class="step"><strong>02</strong><h3>Размести объект</h3><p>Используй свободную территорию и бюджет.</p></div><div class="step"><strong>03</strong><h3>Проверь показатели</h3><p>Оцени производство, потребление и экологию.</p></div><div class="step"><strong>04</strong><h3>Развивай город</h3><p>Переходи к следующему дню и улучшай свою стратегию.</p></div></div>
 </section>
-<div class="game-heading reveal"><div class="section-kicker">ТЕПЕРЬ ТВОЯ ОЧЕРЕДЬ</div><h2>Стань мэром ЭНЕРГОГРАДА</h2><p>Создай город, которым будут гордиться его жители.</p></div>
+
+<section class="energy-lab reveal" id="energy">
+ <div class="section-kicker">04 / ЭНЕРГИЯ В ДЕЙСТВИИ</div>
+ <h2>Город — единая<br>энергетическая система</h2>
+ <p class="section-intro">Посмотри, как чистая энергия проходит путь от источника к потребителю. Нажми на любой объект, чтобы узнать, какую роль он играет в умном городе.</p>
+ <div class="energy-shell">
+  <div class="energy-top"><div><div class="energy-live"><i></i> СИСТЕМА ЭНЕРГОСНАБЖЕНИЯ</div><small>Демонстрационная модель энергосети</small></div><small>ЭНЕРГОГРАД · 2027</small></div>
+  <div class="energy-map">
+   <svg class="energy-lines" viewBox="0 0 1000 330" preserveAspectRatio="none" aria-hidden="true"><path d="M125 165 C220 60 280 60 375 165 S530 270 625 165 S780 60 875 165"/><path d="M125 165 C220 270 280 270 375 165 S530 60 625 165 S780 270 875 165"/></svg>
+   <button class="energy-node active" data-energy="solar"><span class="big">☀️</span><b>Солнечная станция</b><small>Чистая генерация</small></button>
+   <button class="energy-node" data-energy="wind"><span class="big">🌬️</span><b>Ветрогенератор</b><small>Энергия ветра</small></button>
+   <button class="energy-node" data-energy="school"><span class="big">🏫</span><b>Школа</b><small>Умное потребление</small></button>
+   <button class="energy-node" data-energy="homes"><span class="big">🏙️</span><b>Жилой район</b><small>Комфорт жителей</small></button>
+  </div>
+  <div class="energy-bottom">
+   <div class="energy-info" aria-live="polite"><strong id="energy-title">☀️ Солнечная станция</strong><p id="energy-description">Панели преобразуют солнечный свет в электричество. Днём они помогают покрывать потребности города и сокращают использование традиционных источников энергии.</p></div>
+   <div class="energy-metrics">
+    <div class="energy-metric"><small>ЧИСТАЯ ГЕНЕРАЦИЯ</small><b id="energy-production">720</b><small>кВт·ч / сутки</small></div>
+    <div class="energy-metric"><small>ПОТРЕБЛЕНИЕ</small><b id="energy-use">540</b><small>кВт·ч / сутки</small></div>
+    <div class="energy-metric"><small>БАЛАНС СЕТИ</small><b id="energy-balance">+180</b><small>кВт·ч / сутки</small></div>
+   </div>
+  </div>
+  <div class="energy-foot"><span>Показатели условные — демонстрация принципа работы энергосистемы.</span><button class="energy-toggle" id="energy-mode">⚡ Показать высокий спрос</button></div>
+ </div>
+</section>
+<script>
+(()=>{const data={
+solar:{title:"☀️ Солнечная станция",desc:"Панели преобразуют солнечный свет в электричество. Днём они помогают покрывать потребности города и сокращают использование традиционных источников энергии."},
+wind:{title:"🌬️ Ветрогенератор",desc:"Ветер вращает лопасти турбины, а генератор превращает механическую энергию в электрическую. Это возобновляемый источник, который дополняет солнечную генерацию."},
+school:{title:"🏫 Умная школа",desc:"Светодиодное освещение, утепление здания и датчики движения помогают школе тратить меньше электричества без потери комфорта."},
+homes:{title:"🏙️ Жилой район",desc:"Умные счётчики и энергоэффективная техника помогают жителям контролировать расход ресурсов и снижать нагрузку на общую сеть."}
+};const nodes=document.querySelectorAll(".energy-node");const title=document.getElementById("energy-title"),desc=document.getElementById("energy-description");nodes.forEach(n=>n.addEventListener("click",()=>{nodes.forEach(x=>x.classList.remove("active"));n.classList.add("active");title.textContent=data[n.dataset.energy].title;desc.textContent=data[n.dataset.energy].desc}));let high=false;document.getElementById("energy-mode").addEventListener("click",e=>{high=!high;document.getElementById("energy-production").textContent=high?"720":"720";document.getElementById("energy-use").textContent=high?"860":"540";document.getElementById("energy-balance").textContent=high?"−140":"+180";document.getElementById("energy-balance").style.color=high?"#ff9b9b":"#8ef4e8";e.currentTarget.textContent=high?"↻ Вернуть обычный режим":"⚡ Показать высокий спрос"});})();
+</script>
+\n<div class="game-heading reveal"><div class="section-kicker">ТЕПЕРЬ ТВОЯ ОЧЕРЕДЬ</div><h2>Стань мэром ЭНЕРГОГРАДА</h2><p>Создай город, которым будут гордиться его жители.</p></div>
 
 <div class="app" id="game">
 <header>
