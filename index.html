@@ -28,9 +28,97 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 .overlay{position:fixed;inset:0;background:#03101bdc;display:grid;place-items:center;padding:18px;z-index:30}.modal{max-width:570px;width:100%;background:linear-gradient(145deg,#14394a,#0b2030);border:1px solid #4f9e9b88;border-radius:20px;padding:25px;box-shadow:0 25px 90px #0009}.modal h1{font-size:clamp(30px,6vw,48px);line-height:1;margin:10px 0}.modal p{color:#bdd2d8;line-height:1.6;font-size:13px}.modal .primary{border:0;background:linear-gradient(100deg,#61e3d8,#a5e777);padding:13px 19px;border-radius:11px;font-weight:900;color:#08232a}.hidden{display:none!important}
 @media(max-width:850px){.main{grid-template-columns:1fr}.side{order:2}.world{min-height:0;padding:9px}.grid{gap:3px}.tile{border-radius:6px}.stats{grid-template-columns:repeat(3,1fr)}.stat:nth-child(4),.stat:nth-child(5){display:block}.tools{grid-template-columns:repeat(3,1fr)}.tool{min-height:70px}.brand small{max-width:190px;line-height:1.3}}
 @media(max-width:480px){.app{padding:9px}.headerBtns{flex-direction:column}.stats{gap:5px}.stat{padding:8px}.stat b{font-size:17px}.stat span{font-size:9px}.grid{grid-template-columns:repeat(9,minmax(0,1fr));gap:2px}.tile .emoji{font-size:clamp(15px,5vw,25px)}.tile .tiny{font-size:7px}.worldHead{padding:10px}.tools{grid-template-columns:repeat(2,1fr)}}
+
+/* Презентационная оболочка ЭНЕРГОГРАДА */
+:root{scroll-behavior:smooth}
+body{overflow-x:hidden}
+.site-nav{position:sticky;top:0;z-index:25;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:13px max(5vw,18px);background:#061724dd;border-bottom:1px solid #62e5dc33;backdrop-filter:blur(16px)}
+.site-brand{font-weight:900;letter-spacing:.14em;color:#eaf7f7}.site-brand span{color:#62e5dc}
+.site-links{display:flex;gap:20px;align-items:center}.site-links a{color:#b9d1d6;text-decoration:none;font-size:12px}.site-links a:hover{color:#62e5dc}
+.site-hero{position:relative;min-height:660px;display:grid;place-items:center;overflow:hidden;padding:90px 20px 70px;background:radial-gradient(ellipse at 50% 70%,#1b6970 0,#103748 34%,#071724 72%)}
+.hero-grid{position:absolute;inset:0;opacity:.24;background-image:linear-gradient(#6de8dc22 1px,transparent 1px),linear-gradient(90deg,#6de8dc22 1px,transparent 1px);background-size:48px 48px;transform:perspective(500px) rotateX(58deg) scale(1.7);transform-origin:bottom;mask-image:linear-gradient(transparent,#000)}
+.hero-orb{position:absolute;width:420px;height:420px;border-radius:50%;background:#57e7d51a;filter:blur(35px);animation:orb 7s ease-in-out infinite alternate}
+@keyframes orb{from{transform:translate(-130px,35px) scale(.8)}to{transform:translate(130px,-35px) scale(1.2)}}
+.hero-content{position:relative;z-index:2;max-width:950px;text-align:center}
+.eyebrow{display:inline-flex;gap:9px;align-items:center;border:1px solid #62e5dc66;border-radius:999px;padding:8px 14px;color:#8ef4e8;font-size:11px;letter-spacing:.18em;background:#0b2838aa}
+.site-hero h1{font-size:clamp(48px,9vw,108px);line-height:.92;letter-spacing:-.06em;margin:28px 0 20px;font-weight:950}
+.site-hero h1 span{display:block;color:#62e5dc;text-shadow:0 0 35px #62e5dc55}
+.hero-lead{max-width:700px;margin:0 auto;color:#c0d8dd;font-size:clamp(15px,2vw,19px);line-height:1.7}
+.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hero-btn{padding:14px 21px;border-radius:12px;text-decoration:none;font-size:13px;font-weight:850;transition:.25s}
+.hero-btn.primary{background:linear-gradient(100deg,#61e3d8,#a5e777);color:#08232a;box-shadow:0 10px 35px #61e3d833}
+.hero-btn.secondary{border:1px solid #62e5dc77;color:#d9f7f2;background:#0c293a88}
+.hero-btn:hover{transform:translateY(-4px);filter:brightness(1.1)}
+.city-art{height:180px;display:flex;align-items:end;justify-content:center;gap:9px;margin:55px auto 0;max-width:650px;perspective:600px}
+.city-building{width:12%;min-width:42px;border:1px solid #72e6d866;background:linear-gradient(160deg,#2c7d82,#12384a);border-radius:8px 8px 2px 2px;box-shadow:0 0 28px #53e3d522;position:relative;animation:rise 1s both}
+.city-building:after{content:"";position:absolute;inset:12px 8px;background:repeating-linear-gradient(90deg,#a4f3df 0 5px,transparent 5px 13px),repeating-linear-gradient(0deg,transparent 0 13px,#a4f3df 13px 17px);opacity:.55}
+.city-building:nth-child(1){height:65px;animation-delay:.15s}.city-building:nth-child(2){height:115px;animation-delay:.3s}.city-building:nth-child(3){height:155px;animation-delay:.45s}.city-building:nth-child(4){height:92px;animation-delay:.6s}.city-building:nth-child(5){height:130px;animation-delay:.75s}.city-building:nth-child(6){height:75px;animation-delay:.9s}
+@keyframes rise{from{transform:translateY(55px) scaleY(.4);opacity:0}to{transform:translateY(0) scaleY(1);opacity:1}}
+.site-section{max-width:1180px;margin:0 auto;padding:86px 22px}
+.section-kicker{color:#62e5dc;font-size:11px;letter-spacing:.2em;font-weight:850}
+.site-section h2{font-size:clamp(30px,5vw,52px);line-height:1.04;margin:13px 0 16px;letter-spacing:-.04em}
+.section-intro{max-width:760px;color:#a9c5cd;line-height:1.75;font-size:15px}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:32px}
+.feature-card{background:linear-gradient(145deg,#123246,#0b2232);border:1px solid #285064;border-radius:18px;padding:23px;min-height:205px;transition:transform .3s,border-color .3s}
+.feature-card:hover{transform:translateY(-7px);border-color:#62e5dc}
+.feature-icon{font-size:30px;display:block;margin-bottom:16px;filter:drop-shadow(0 0 12px #62e5dc55)}
+.feature-card h3{font-size:16px;margin:0 0 9px}.feature-card p{font-size:13px;color:#a9c5cd;line-height:1.65;margin:0}
+.purpose-band{border-top:1px solid #285064;border-bottom:1px solid #285064;background:linear-gradient(100deg,#0d2b3c,#123b46,#0b2637)}
+.purpose-inner{max-width:1180px;margin:auto;padding:75px 22px;display:grid;grid-template-columns:1.1fr .9fr;gap:45px;align-items:center}
+.purpose-points{display:grid;gap:12px}.purpose-point{display:flex;gap:13px;padding:15px;border:1px solid #285064;background:#0b2232aa;border-radius:13px;color:#c2d8dc;font-size:13px;line-height:1.55}.purpose-point b{color:#8ef4e8}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}.step{border-top:2px solid #62e5dc;padding:18px 14px;background:#102b3b;border-radius:0 0 12px 12px}.step strong{font-size:24px;color:#62e5dc}.step h3{font-size:14px;margin:9px 0}.step p{font-size:12px;color:#a9c5cd;line-height:1.55;margin:0}
+.game-heading{text-align:center;padding:65px 20px 28px}.game-heading h2{font-size:clamp(32px,5vw,54px);margin:10px 0}.game-heading p{color:#a9c5cd;line-height:1.6}
+#game{scroll-margin-top:70px}
+.site-footer{text-align:center;padding:35px 20px;border-top:1px solid #285064;color:#89aab4;font-size:11px;letter-spacing:.08em}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
+@media(max-width:760px){.site-links{gap:10px}.site-links a{font-size:10px}.feature-grid{grid-template-columns:1fr 1fr}.purpose-inner{grid-template-columns:1fr;gap:25px}.steps{grid-template-columns:1fr 1fr}.site-hero{min-height:590px;padding-top:65px}}
+@media(max-width:480px){.site-nav{padding:12px}.site-links a:nth-child(2){display:none}.feature-grid{grid-template-columns:1fr}.city-art{height:130px;margin-top:38px}.site-hero h1{font-size:51px}.site-section{padding:62px 17px}.steps{gap:8px}.step{padding:13px 10px}}
+
 </style></head>
 <body>
-<div class="app">
+
+<nav class="site-nav">
+ <div class="site-brand">⚡ ЭНЕРГО<span>ГРАД</span></div>
+ <div class="site-links"><a href="#about">О проекте</a><a href="#possibilities">Возможности</a><a href="#purpose">Цель</a><a href="#game">Играть ↗</a></div>
+</nav>
+<section class="site-hero">
+ <div class="hero-grid"></div><div class="hero-orb"></div>
+ <div class="hero-content">
+  <div class="eyebrow">⚡ ИНТЕРАКТИВНЫЙ ОБРАЗОВАТЕЛЬНЫЙ ПРОЕКТ</div>
+  <h1>ЭНЕРГО<span>ГРАД</span></h1>
+  <p class="hero-lead">Построй город будущего. Научись разумно использовать энергию, развивай инфраструктуру и находи баланс между комфортом людей, экономикой и экологией.</p>
+  <div class="hero-actions"><a class="hero-btn primary" href="#game">Начать играть →</a><a class="hero-btn secondary" href="#about">Узнать о проекте</a></div>
+  <div class="city-art" aria-hidden="true"><div class="city-building"></div><div class="city-building"></div><div class="city-building"></div><div class="city-building"></div><div class="city-building"></div><div class="city-building"></div></div>
+ </div>
+</section>
+<section class="site-section reveal" id="about">
+ <div class="section-kicker">01 / ЧТО ТАКОЕ ЭНЕРГОГРАД</div>
+ <h2>Учись энергосбережению,<br>создавая собственный город</h2>
+ <p class="section-intro">ЭНЕРГОГРАД — обучающая градостроительная игра, в которой участник становится мэром нового города. Каждое решение влияет на энергобаланс, бюджет и состояние окружающей среды. Здесь знания об энергосбережении превращаются в практический опыт.</p>
+</section>
+<section class="site-section reveal" id="possibilities" style="padding-top:10px">
+ <div class="section-kicker">02 / ВОЗМОЖНОСТИ</div><h2>Что можно делать?</h2>
+ <p class="section-intro">Развивай город шаг за шагом и наблюдай, как твои решения меняют его будущее.</p>
+ <div class="feature-grid">
+  <article class="feature-card"><span class="feature-icon">🏙️</span><h3>Строить город</h3><p>Размещай жилые дома, школы, дороги и экологичные предприятия на собственной карте.</p></article>
+  <article class="feature-card"><span class="feature-icon">☀️</span><h3>Производить энергию</h3><p>Устанавливай солнечные станции и ветрогенераторы, чтобы обеспечивать город чистой энергией.</p></article>
+  <article class="feature-card"><span class="feature-icon">⚖️</span><h3>Следить за балансом</h3><p>Сравнивай производство и потребление электричества, предупреждай дефицит.</p></article>
+  <article class="feature-card"><span class="feature-icon">🌳</span><h3>Заботиться об экологии</h3><p>Создавай парки и принимай решения, которые улучшают экологическое состояние города.</p></article>
+  <article class="feature-card"><span class="feature-icon">💰</span><h3>Управлять бюджетом</h3><p>Планируй расходы, получай доход и выбирай, какие объекты строить в первую очередь.</p></article>
+  <article class="feature-card"><span class="feature-icon">🎯</span><h3>Выполнять задания</h3><p>Достигай целей мэра: развивай жилые районы, чистую энергетику и зелёные зоны.</p></article>
+ </div>
+</section>
+<section class="purpose-band reveal" id="purpose"><div class="purpose-inner">
+ <div><div class="section-kicker">03 / ЗАЧЕМ СОЗДАН ПРОЕКТ</div><h2>Энергосбережение —<br>это решения каждый день</h2><p class="section-intro">Проект помогает школьникам в игровой форме понять, откуда берётся энергия, куда она расходуется и почему важно использовать ресурсы рационально. Вместо сухой теории — эксперименты, выбор стратегии и видимый результат.</p></div>
+ <div class="purpose-points"><div class="purpose-point"><span>⚡</span><div><b>Энергетическая грамотность</b><br>Понимание производства, потребления и дефицита энергии.</div></div><div class="purpose-point"><span>🌱</span><div><b>Экологическое мышление</b><br>Осознание роли возобновляемых источников и озеленения.</div></div><div class="purpose-point"><span>🧠</span><div><b>Навыки планирования</b><br>Развитие системного мышления, ответственности и умения оценивать последствия решений.</div></div></div>
+</div></section>
+<section class="site-section reveal">
+ <div class="section-kicker">04 / КАК ЭТО РАБОТАЕТ</div><h2>Твой путь к городу будущего</h2>
+ <div class="steps"><div class="step"><strong>01</strong><h3>Выбери постройку</h3><p>Реши, что сейчас нужнее твоему городу.</p></div><div class="step"><strong>02</strong><h3>Размести объект</h3><p>Используй свободную территорию и бюджет.</p></div><div class="step"><strong>03</strong><h3>Проверь показатели</h3><p>Оцени производство, потребление и экологию.</p></div><div class="step"><strong>04</strong><h3>Развивай город</h3><p>Переходи к следующему дню и улучшай свою стратегию.</p></div></div>
+</section>
+<div class="game-heading reveal"><div class="section-kicker">ТЕПЕРЬ ТВОЯ ОЧЕРЕДЬ</div><h2>Стань мэром ЭНЕРГОГРАДА</h2><p>Создай город, которым будут гордиться его жители.</p></div>
+
+<div class="app" id="game">
 <header>
  <div class="brand"><div class="logo">⚡</div><div><b>ЭНЕРГОГРАД</b><small>ПОСТРОЙ ГОРОД БУДУЩЕГО · CITY BUILDER</small></div></div>
  <div class="headerBtns"><button class="ghost" onclick="nextDay()">⏩ Следующий день</button><button class="ghost" onclick="saveGame()">Сохранить</button><button class="ghost" onclick="resetGame()">Новая игра</button></div>
@@ -58,6 +146,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
  </aside>
 </div>
 </div>
+<footer class="site-footer">ЭНЕРГОГРАД · ПОСТРОЙ ГОРОД БУДУЩЕГО · ОБРАЗОВАТЕЛЬНЫЙ ПРОЕКТ</footer>
 <div class="toast" id="toast"></div>
 <div class="overlay" id="welcome"><div class="modal">
  <div style="color:var(--cyan);font-size:11px;letter-spacing:.2em;font-weight:800">МЭРСКИЙ ЦЕНТР · 2045</div>
@@ -134,5 +223,8 @@ function saveGame(){const data={map,money,day,eco,logItems};try{localStorage.set
 function loadGame(){try{const d=JSON.parse(localStorage.getItem('energograd_builder_save'));if(d){map=d.map;money=d.money;day=d.day;eco=d.eco;logItems=d.logItems||[];return true}}catch(e){}return false}
 function resetGame(){if(!confirm('Начать новую игру? Текущий город будет потерян, если он не сохранён.'))return;localStorage.removeItem('energograd_builder_save');money=1200;day=1;eco=75;selected=null;demolish=false;logItems=[];initMap();render();$('log').innerHTML='';addLog('Город основан. Мэр, приступай к строительству!');toast('Новый город готов!')}
 initMap();makeTools();if(loadGame())addLog('Сохранённый город загружен.');else addLog('Город основан. Мэр, приступай к строительству!');render();
+</script>
+<script>
+(()=>{const items=document.querySelectorAll('.reveal');if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});items.forEach(item=>observer.observe(item))}else{items.forEach(item=>item.classList.add('visible'))}})();
 </script>
 </body></html>
