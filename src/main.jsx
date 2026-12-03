@@ -72,10 +72,12 @@ function Turbine({ position, phase }) {
           <meshStandardMaterial color="#baffef" emissive="#4ce5cf" emissiveIntensity={1} />
         </mesh>
         {[0, 2.094, 4.188].map((angle) => (
-          <mesh key={angle} rotation={[0, 0, angle]} position={[0, .47, 0]}>
-            <boxGeometry args={[.07, .9, .045]} />
-            <meshStandardMaterial color="#d9fff6" metalness={.35} />
-          </mesh>
+          <group key={angle} rotation={[0, 0, angle]}>
+            <mesh position={[0, .47, 0]}>
+              <boxGeometry args={[.07, .9, .045]} />
+              <meshStandardMaterial color="#d9fff6" metalness={.35} />
+            </mesh>
+          </group>
         ))}
       </group>
     </group>
