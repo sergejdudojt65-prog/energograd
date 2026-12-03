@@ -1,9 +1,24 @@
 {
   "name": "energograd",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "ЭНЕРГОГРАД — Построй город будущего",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
     "start": "node server.js"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^9.3.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "vite": "^7.1.7"
   }
 }
