@@ -329,7 +329,7 @@ homes:{title:"🏙️ Жилой район",desc:"Умные счётчики �
 </header>
 <div class="stats">
  <div class="stat"><span>💰 Бюджет</span><b id="money">1200</b><em>энергокредитов</em></div>
- <div class="stat"><span>⚡ Производство</span><b id="production">0</b><em>кВт·ч / день</em></div>
+ <div class="stat"><span>⚡ Производство</span><b id="production">0</b><em id="weather">по погоде</em></div>
  <div class="stat"><span>🏘️ Потребление</span><b id="consumption">0</b><em>кВт·ч / день</em></div>
  <div class="stat"><span>🌿 Экология</span><b id="eco">75</b><em>из 100</em></div>
  <div class="stat"><span>📅 День</span><b id="day">1</b><em id="status">Город основан</em></div>
@@ -376,9 +376,9 @@ const types={
  road:{name:"Дорога",emoji:"🛣️",cost:45,prod:0,use:2,eco:-0.2,desc:"Соединяет районы города. Небольшое потребление энергии на освещение."},
  school:{name:"Школа",emoji:"🏫",cost:260,prod:0,use:24,eco:1,desc:"Развивает образование. Требует электричество."},
  factory:{name:"Экофабрика",emoji:"🏭",cost:390,prod:0,use:42,eco:-2,desc:"Создаёт рабочие места и увеличивает ежедневный доход."},
- battery:{name:"Накопитель",emoji:"🔋",cost:210,prod:0,use:0,eco:1,desc:"Стабилизирует энергосистему. В этой версии служит резервным объектом."}
+ battery:{name:"Накопитель",emoji:"🔋",cost:210,prod:0,use:0,eco:1,desc:"Сохраняет до 120 кВт·ч излишков энергии и отдаёт запас в пасмурные и безветренные дни."}
 };
-let map=[],money=1200,day=1,eco=75,selected=null,demolish=false,logItems=[],saved=false;
+let map=[],money=1200,day=1,eco=75,selected=null,demolish=false,logItems=[],saved=false,batteryCharge=0;
 function initMap(){map=Array.from({length:W*H},(_,i)=>({type:i%9===4&&Math.floor(i/9)===3?'water':null}));}
 function makeTools(){
  $('tools').innerHTML=Object.entries(types).map(([k,t])=>`<button class="tool" id="tool-${k}" onclick="selectTool('${k}')"><span class="ico">${t.emoji}</span><b>${t.name}</b><small>${t.cost} кр.</small></button>`).join('');
@@ -390,10 +390,13 @@ function render(){
  return `<button class="tile ${cls} ${cell.type?'':'empty'} ${cell.type?'':'land'}" data-i="${i}" onclick="tileClick(${i})" title="${cell.type==='water'?'Водоём':cell.type?types[cell.type].name:'Свободная территория'}"><span class="emoji">${content}</span>${cell.type&&cell.type!=='water'?`<span class="tiny">${types[cell.type].cost}</span>`:''}</button>`;
  }).join('');
  const buildings=map.filter(c=>c.type&&c.type!=='water');
- const production=buildings.reduce((a,c)=>a+(types[c.type]?.prod||0),0);
+ const weatherCycle=[{name:"☀️ Ясно",solar:1,wind:.55},{name:"🌥️ Переменная облачность",solar:.72,wind:.75},{name:"🌬️ Ветрено",solar:.58,wind:1},{name:"☁️ Пасмурно",solar:.42,wind:.82}];
+ const weather=weatherCycle[(day-1)%weatherCycle.length];
+ const production=buildings.reduce((a,c)=>a+(c.type==="solar"?types.solar.prod*weather.solar:c.type==="wind"?types.wind.prod*weather.wind:(types[c.type]?.prod||0)),0);
  const consumption=buildings.reduce((a,c)=>a+(types[c.type]?.use||0),0);
+ $('weather').textContent=weather.name+' · 🔋 '+Math.round(batteryCharge)+' кВт·ч';
  $('money').textContent=money;$('production').textContent=production;$('consumption').textContent=consumption;$('eco').textContent=Math.round(eco);$('day').textContent=day;
- $('status').textContent=production>=consumption?'Энергия в плюсе': 'Нужна энергия';
+ $('status').textContent=production>=consumption?'Энергия в плюсе':(batteryCharge>0?'Поможет накопитель':'Нужна энергия');
  $('builtCount').textContent='Построек: '+buildings.length;
  const houses=map.filter(c=>c.type==='house').length,clean=map.filter(c=>c.type==='solar'||c.type==='wind').length,parks=map.filter(c=>c.type==='park').length;
  const done=(houses>=3?1:0)+(clean>=2?1:0)+(parks>=2?1:0);
@@ -411,21 +414,33 @@ function tileClick(i){
 }
 function demolishMode(){selected=null;demolish=true;document.querySelectorAll('.tool').forEach(b=>b.classList.remove('active'));$('selectionInfo').innerHTML='<strong>🧹 Режим сноса</strong><p>Нажми на здание, которое хочешь убрать. Вернётся 35% его стоимости.</p>';toast('Режим сноса: выбери постройку на карте.')}
 function nextDay(){
- day++;const houses=map.filter(c=>c.type==='house').length,factories=map.filter(c=>c.type==='factory').length;
- const production=map.reduce((a,c)=>a+(types[c.type]?.prod||0),0),consumption=map.reduce((a,c)=>a+(types[c.type]?.use||0),0);
+ day++;
+ const houses=map.filter(c=>c.type==='house').length,factories=map.filter(c=>c.type==='factory').length;
+ const weatherCycle=[{name:"Ясно",solar:1,wind:.55},{name:"Переменная облачность",solar:.72,wind:.75},{name:"Ветрено",solar:.58,wind:1},{name:"Пасмурно",solar:.42,wind:.82}];
+ const weather=weatherCycle[(day-1)%weatherCycle.length];
+ const solar=map.filter(c=>c.type==='solar').length*types.solar.prod*weather.solar;
+ const wind=map.filter(c=>c.type==='wind').length*types.wind.prod*weather.wind;
+ const production=solar+wind;
+ const consumption=map.reduce((a,c)=>a+(types[c.type]?.use||0),0);
+ const batteries=map.filter(c=>c.type==='battery').length,capacity=batteries*120;
+ const balance=production-consumption;
  const income=houses*32+factories*95+40;money+=income;
- if(production>=consumption){eco=clamp(eco+1);addLog(`День ${day}: энергобаланс положительный. Доход +${income}. Экология улучшилась.`)}
- else{eco=clamp(eco-5);money=Math.max(0,money-25);addLog(`День ${day}: дефицит энергии! Экология −5, аварийные расходы 25 кредитов.`)}
- render();toast(production>=consumption?'Новый день! Город работает стабильно.':'Внимание: городу не хватает энергии!');
+ let delivered=production,energyShortage=0;
+ if(balance>0&&batteries){const stored=Math.min(balance,capacity-batteryCharge);batteryCharge+=stored;addLog(`Накопитель: сохранено ${Math.round(stored)} кВт·ч.`)}
+ if(balance<0&&batteries){const released=Math.min(-balance,batteryCharge);batteryCharge-=released;delivered+=released;energyShortage=Math.max(0,-balance-released);if(released>0)addLog(`Накопитель отдал ${Math.round(released)} кВт·ч в сеть.`)}
+ else if(balance<0)energyShortage=-balance;
+ if(energyShortage===0){eco=clamp(eco+1);addLog(`День ${day} (${weather.name}): энергоснабжение обеспечено. Доход +${income}. Экология +1.`)}
+ else{eco=clamp(eco-5);money=Math.max(0,money-25);addLog(`День ${day} (${weather.name}): дефицит ${Math.round(energyShortage)} кВт·ч! Экология −5, аварийные расходы 25 кредитов.`)}
+ render();toast(energyShortage===0?'Энергосистема справилась с погодными условиями!':'Не хватает энергии: расширь генерацию или накопители.');
 }
 function addLog(s){logItems.unshift(s);logItems=logItems.slice(0,14);$('log').innerHTML=logItems.map(x=>'<div>› '+x+'</div>').join('')}
 function toast(s){const el=$('toast');el.textContent=s;el.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove('show'),2300)}
 function clamp(n){return Math.max(0,Math.min(100,n))}
 function closeWelcome(){$('welcome').classList.add('hidden')}
 function showHelp(){$('help').classList.remove('hidden')}
-function saveGame(){const data={map,money,day,eco,logItems};try{localStorage.setItem('energograd_builder_save',JSON.stringify(data));toast('Игра сохранена на этом устройстве.')}catch(e){toast('Не удалось сохранить игру в этом браузере.')}}
-function loadGame(){try{const d=JSON.parse(localStorage.getItem('energograd_builder_save'));if(d){map=d.map;money=d.money;day=d.day;eco=d.eco;logItems=d.logItems||[];return true}}catch(e){}return false}
-function resetGame(){if(!confirm('Начать новую игру? Текущий город будет потерян, если он не сохранён.'))return;localStorage.removeItem('energograd_builder_save');money=1200;day=1;eco=75;selected=null;demolish=false;logItems=[];initMap();render();$('log').innerHTML='';addLog('Город основан. Мэр, приступай к строительству!');toast('Новый город готов!')}
+function saveGame(){const data={map,money,day,eco,logItems,batteryCharge};try{localStorage.setItem('energograd_builder_save',JSON.stringify(data));toast('Игра сохранена на этом устройстве.')}catch(e){toast('Не удалось сохранить игру в этом браузере.')}}
+function loadGame(){try{const d=JSON.parse(localStorage.getItem('energograd_builder_save'));if(d){map=d.map;money=d.money;day=d.day;eco=d.eco;logItems=d.logItems||[];batteryCharge=d.batteryCharge||0;return true}}catch(e){}return false}
+function resetGame(){if(!confirm('Начать новую игру? Текущий город будет потерян, если он не сохранён.'))return;localStorage.removeItem('energograd_builder_save');money=1200;day=1;eco=75;batteryCharge=0;selected=null;demolish=false;logItems=[];initMap();render();$('log').innerHTML='';addLog('Город основан. Мэр, приступай к строительству!');toast('Новый город готов!')}
 initMap();makeTools();if(loadGame())addLog('Сохранённый город загружен.');else addLog('Город основан. Мэр, приступай к строительству!');render();
 </script>
 <script>
